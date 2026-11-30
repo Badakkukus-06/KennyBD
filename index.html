@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Kenny! 🌸🍵</title>
+  <style>
+    @import url('https://googleapis.com');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: linear-gradient(135deg, #FAF6F0 0%, #E8F0E5 100%);
+      font-family: 'Quicksand', sans-serif;
+      color: #5C4033;
+      min-height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .hidden { display: none !important; }
+
+    .particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 999;
+      animation: explodeFly 2.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes explodeFly {
+      0% { transform: translate(0, 0) scale(0.5) rotate(0deg); opacity: 1; }
+      70% { opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(1.1) rotate(var(--rot)); opacity: 0; }
+    }
+
+    #main-header {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(1.6);
+      text-align: center;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 1.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      width: 95%;
+    }
+
+    #main-header.show-center { opacity: 1; }
+
+    #main-header.move-top {
+      top: 18px;
+      transform: translate(-50%, 0) scale(1);
+      opacity: 1;
+    }
+
+    .bouncing-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(1.3rem, 4.5vw, 2.2rem);
+      color: #E56B6F;
+      text-shadow: 2px 2px 0px #fff, 4px 4px 0px #F4ACB7;
+      letter-spacing: 1px;
+      display: inline-block;
+      animation: bounceIdle 1.6s ease-in-out infinite;
+    }
+
+    .credit-top { font-family: 'Caveat', cursive; font-size: 1.15rem; color: #52796F; margin-top: -2px; }
+
+    @keyframes bounceIdle {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .slide {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      width: 90%;
+      max-width: 440px;
+      padding: 25px 20px;
+      margin-top: 65px;
+      animation: fadeInSlide 0.7s ease forwards;
+      z-index: 10;
+    }
+
+    .slide.active { display: flex; }
+
+    @keyframes fadeInSlide {
+      from { opacity: 0; transform: translateY(20px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    #intro-screen { margin-top: 0; cursor: pointer; }
+
+    .sakura-btn {
+      font-size: 5rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      animation: pulseSakura 1.8s infinite;
+      filter: drop-shadow(0 8px 15px rgba(229, 107, 111, 0.3));
+      transition: transform 0.3s;
+    }
+
+    .sakura-btn.bloom { transform: scale(2.5) rotate(45deg); opacity: 0; transition: all 0.6s ease-out; }
+
+    @keyframes pulseSakura {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+
+    .intro-hint {
+      margin-top: 15px;
+      font-weight: 700;
+      color: #E56B6F;
+      background: #fff;
+      padding: 8px 20px;
+      border-radius: 50px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    }
+
+    .intro-credit { margin-top: 12px; font-family: 'Caveat', cursive; font-size: 1.4rem; color: #52796F; }
+
+    .btn-action {
+      margin-top: 22px;
+      background: linear-gradient(135deg, #E56B6F, #F4ACB7);
+      color: #fff;
+      border: none;
+      padding: 12px 26px;
+      border-radius: 50px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 6px 15px rgba(229, 107, 111, 0.35);
+      transition: transform 0.2s;
+    }
+
+    .btn-action:hover { transform: scale(1.05); }
+
+    .dessert-plate {
+      background: #fff;
+      border: 4px solid #84A98C;
+      border-radius: 30px;
+      padding: 25px 20px 20px;
+      box-shadow: 0 12px 25px rgba(82, 121, 111, 0.15);
+      width: 100%;
+    }
+
+    .plate-title { font-weight: 700; color: #52796F; margin-bottom: 5px; }
+    .treats-wrapper { display: flex; justify-content: center; align-items: flex-end; gap: 18px; margin: 15px 0; }
+    .cake-container { display: flex; flex-direction: column; align-items: center; cursor: pointer; }
+
+    .candle {
+      width: 10px;
+      height: 32px;
+      background: repeating-linear-gradient(45deg, #fff, #fff 4px, #E56B6F 4px, #E56B6F 8px);
+      border-radius: 3px;
+      position: relative;
+      margin-bottom: -2px;
+      z-index: 2;
+    }
+
+    .flame {
+      width: 14px;
+      height: 20px;
+      background: radial-gradient(circle, #fff 10%, #ffd166 50%, #f77f00 90%);
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      position: absolute;
+      top: -22px;
+      left: -2px;
+      box-shadow: 0 0 12px #ffd166;
+      animation: flicker 0.4s infinite alternate;
+      transition: opacity 0.4s, transform 0.4s;
+    }
+
+    .flame.out { opacity: 0; transform: scale(0); }
+
+    @keyframes flicker {
+      from { transform: scale(1) rotate(-3deg); }
+      to { transform: scale(1.1) rotate(3deg); }
+    }
+
+    .cake-slice { width: 95px; height: 65px; background: #5C4033; border-radius: 12px 12px 6px 6px; overflow: hidden; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+    .cake-frosting { height: 20px; background: #F4ACB7; border-bottom: 4px solid #fff; }
+    .cake-cream-layer { height: 10px; background: #F4ACB7; margin-top: 14px; }
+    .macaron-box { display: flex; flex-direction: column; align-items: center; }
+    .macaron { width: 58px; height: 36px; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+    .macaron-top { width: 56px; height: 14px; background: #84A98C; border-radius: 14px 14px 4px 4px; }
+    .macaron-filling { width: 52px; height: 7px; background: #fff; border-radius: 4px; }
+    .macaron-bottom { width: 56px; height: 13px; background: #84A98C; border-radius: 4px 4px 14px 14px; }
+    .treat-label { font-size: 0.75rem; margin-top: 6px; color: #888; }
+    .wish-text { font-size: 0.9rem; color: #E56B6F; font-weight: 700; }
+    .card-heading { font-family: 'Fredoka', sans-serif; color: #E56B6F; margin-bottom: 10px; }
+    .gift-box { font-size: 6rem; cursor: pointer; user-select: none; filter: drop-shadow(0 10px 15px rgba(0,0,0,0.12)); }
+    .status-text { margin-top: 12px; font-weight: 700; color: #52796F; }
+    .shake { animation: shakeGift 0.4s ease; }
+
+    @keyframes shakeGift {
+      0%, 100% { transform: rotate(0deg) scale(1.05); }
+      25% { transform: rotate(-12deg) scale(1.1); }
+      75% { transform: rotate(12deg) scale(1.1); }
+    }
+
+    .envelope-card { background: #84A98C; padding: 16px; border-radius: 22px; box-shadow: 0 12px 25px rgba(82, 121, 111, 0.2); width: 100%; }
+    .letter-paper { background: #FAF6F0; padding: 20px 18px; border-radius: 15px; text-align: left; font-size: 0.92rem; line-height: 1.55; border: 2px dashed #F4ACB7; max-height: 56vh; overflow-y: auto; }
+    .letter-paper h3 { font-family: 'Fredoka', sans-serif; color: #E56B6F; margin-bottom: 8px; font-size: 1.15rem; }
+    .letter-paper p { margin-bottom: 10px; }
+    .letter-sign { font-weight: 700; color: #52796F; margin-top: 8px; }
+
+    .receipt-box { background: #fff; width: 100%; padding: 22px 18px; border-radius: 12px; font-family: 'Courier Prime', monospace; font-size: 0.85rem; text-align: left; box-shadow: 0 10px 25px rgba(0,0,0,0.08); border-top: 6px solid #84A98C; border-bottom: 6px solid #F4ACB7; }
+    .receipt-header { text-align: center; border-bottom: 1px dashed #aaa; padding-bottom: 10px; margin-bottom: 10px; }
+    .bakery-name { font-size: 1rem; color: #E56B6F; }
+    .receipt-row { display: flex; justify-content: space-between; margin: 6px 0; }
+    .receipt-footer { border-top: 1px dashed #aaa; padding-top: 10px; margin-top: 10px; text-align: center; font-family: 'Quicksand', sans-serif; font-size: 0.85rem; color: #52796F; }
+
+    .bonus-trigger-area { text-align: center; margin-top: 14px; }
+    .btn-bonus { background: linear-gradient(135deg, #52796F, #E56B6F); color: #fff; border: none; padding: 12px 24px; border-radius: 50px; font-family: 'Fredoka', sans-serif; font-size: 1rem; cursor: pointer; animation: pulseSakura 1.5s infinite; box-shadow: 0 6px 18px rgba(229, 107, 111, 0.4); }
+    .sub-bonus { display: block; font-family: 'Quicksand', sans-serif; font-size: 0.75rem; color: #888; margin-top: 5px; }
+
+    .loading-box { background: #fff; padding: 30px; border-radius: 20px; border: 3px solid #F4ACB7; }
+    .loading-icon { font-size: 2.5rem; animation: pulseSakura 0.8s infinite; }
+    .loading-text { font-weight: 700; color: #52796F; margin-top: 10px; }
+
+    .polaroid-section { width: 100%; }
+    .polaroid-grid { display: flex; justify-content: center; gap: 12px; margin-bottom: 14px; width: 100%; }
+    .polaroid-frame { background: #fff; padding: 8px 8px 24px 8px; border-radius: 8px; box-shadow: 0 10px 20px rgba(0,0,0,0.15); border: 2px solid #F4ACB7; width: 48%; }
+    .polaroid-frame:first-child { transform: rotate(-4deg); border-color: #84A98C; }
+    .polaroid-frame:last-child { transform: rotate(4deg); }
+    .polaroid-frame img { width: 100%; height: 175px; object-fit: cover; border-radius: 4px; display: block; }
+    .final-caption { background: #fff; padding: 12px 16px; border-radius: 16px; font-weight: 700; font-size: 0.95rem; color: #5C4033; border: 2px solid #84A98C; box-shadow: 0 6px 15px rgba(0,0,0,0.06); }
+  </style>
+</head>
+<body>
+
+  <audio id="bg-music" src="laguuu.mp3.mp3" loop></audio>
+
+  <div id="main-header">
+    <div class="bouncing-title">HAPPY BIRTHDAY KENNYYY</div>
+    <div class="credit-top">by Nia 🌸</div>
+  </div>
+
+  <div id="intro-screen" class="slide active" onclick="startExperience()">
+    <button class="sakura-btn" id="sakura-icon">🌸</button>
+    <div class="intro-hint">Tap bunganya buat buka kejutan! ✨</div>
+    <div class="intro-credit">A little belated surprise for Kenny — by Nia</div>
+  </div>
+
+  <div id="slide-1" class="slide">
+    <div class="dessert-plate">
+      <p class="plate-title">Pejamkan mata, <i>make a wish</i> dulu ya! ✨</p>
+
+      <div class="treats-wrapper">
+        <div class="cake-container" onclick="blowCandle()">
+          <div class="candle">
+            <div class="flame" id="candle-flame"></div>
+          </div>
+          <div class="cake-slice">
+            <div class="cake-frosting"></div>
+            <div class="cake-cream-layer"></div>
+          </div>
+          <span class="treat-label">Choco-Berry Cake</span>
+        </div>
+
+        <div class="macaron-box">
+          <div class="macaron">
+            <div class="macaron-top"></div>
+            <div class="macaron-filling"></div>
+            <div class="macaron-bottom"></div>
+          </div>
+          <span class="treat-label">Matcha Macaron</span>
+        </div>
+      </div>
+
+      <p id="wish-instruction" class="wish-text">Tap lilinnya buat tiup! 🕯️💨</p>
+      <button id="btn-to-slide2" class="btn-action hidden" onclick="goToSlide(2)">
+        Buka Kado Selanjutnya 🎁
+      </button>
+    </div>
+  </div>
+
+  <div id="slide-2" class="slide">
+    <div class="dessert-plate">
+      <h3 class="card-heading">Ada Kado Spesial Buat Kamu!</h3>
+      <div id="gift-box" class="gift-box" onclick="tapGift()">🎁</div>
+      <p id="gift-status" class="status-text">Tap kadonya 3 kali buat buka! (0/3)</p>
+    </div>
+  </div>
+
+  <div id="slide-3" class="slide">
+    <div class="envelope-card">
+      <div class="letter-paper">
+        <h3>Hai, Kenny! 🌸</h3>
+        <p>
+          Pertama-tama, mohon maaf lahir batin karena ucapan ini baru mendarat tanggal <b>30 November</b> (telat 3 hari dari <b>27 November</b> 🙈). Bukan lupa kok, cuma kemaren lagi sibuk ngumpulin kelopak sakura dan meracik <i>strawberry matcha</i> digital ini biar hasilnya estetik kayak orangnya!
+        </p>
+        <p>
+          <i>Belated happy birthday</i>, ya! Semoga di umur yang baru ini kamu selalu dikelilingi hal-hal baik, sehat terus, dilancarkan semua urusan dan impiannya, dan makin banyak alasan buat bahagia setiap hari.
+        </p>
+        <p>
+          Makasih udah selalu jadi teman yang seru dan asik. <i>Keep shining and stay aesthetic</i>, Kenny! ✨
+        </p>
+        <div class="letter-sign">— Salam hangat, Nia 🍵🍓</div>
+      </div>
+      <button class="btn-action" onclick="goToSlide(4)">Lanjut Lihat Struk Pesanan 🧾</button>
+    </div>
+  </div>
+
+  <div id="slide-4" class="slide">
+    <div class="receipt-box">
+      <div class="receipt-header">
+        <strong class="bakery-name">MATCHA & BERRY BAKERY ✨</strong><br>
+        <span>Pesanan: Kenny (Birthday Ed.)</span><br>
+        <small>Tgl Asli: 27 Nov | Antar: 30 Nov</small>
+      </div>
+
+      <div class="receipt-row"><span>1x Kesehatan & Energi</span><span>100%</span></div>
+      <div class="receipt-row"><span>2x Kebahagiaan Ekstra</span><span>FREE</span></div>
+      <div class="receipt-row"><span>1x Rezeki & Urusan Lancar</span><span>∞</span></div>
+      <div class="receipt-row"><span>1x Kesabaran Hadapi Nia</span><span>EXTRA</span></div>
+
+      <div class="receipt-footer">
+        "Terima kasih sudah lahir ke dunia. Semoga harimu selalu semanis stroberi dan setenang matcha!"
+      </div>
+
+      <div class="bonus-trigger-area">
+        <button class="btn-bonus" onclick="openBonus()">Klaim Bonus Spesial ✨</button>
+        <span class="sub-bonus">Khusus yang ulang tahun 27 Nov</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="slide-5" class="slide">
+    <div id="fake-loading" class="loading-box">
+      <div class="loading-icon">🍵🍓</div>
+      <p class="loading-text">Menyiapkan hadiah paling berharga...</p>
+    </div>
+
+    <div id="polaroid-reveal" class="polaroid-section hidden">
+      <div class="polaroid-grid">
+        <div class="polaroid-frame">
+          <img src="fotokenny1.jpg.jpeg" alt="Foto Kenny 1">
+        </div>
+        <div class="polaroid-frame">
+          <img src="fotokenny2.jpg.jpeg" alt="Foto Kenny 2">
+        </div>
+      </div>
+      <div class="final-caption">
+        Bonus eksklusif cuma buat kamu. Jangan lupa traktirannya ya! 🍵🤣
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function playFallbackMelody() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const notes = [261.63, 261.63, 293.66, 261.63, 349.23, 329.63, 261.63, 261.63, 293.66, 261.63, 392.00, 349.23];
+        const times = [0, 0.4, 0.8, 1.3, 1.8, 2.3, 3.0, 3.4, 3.8, 4.3, 4.8, 5.3];
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.15, ctx.currentTime + times[i]);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + times[i] + 0.45);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + times[i]);
+          osc.stop(ctx.currentTime + times[i] + 0.5);
+        });
+      } catch (e) {}
+    }
+
+    function createSakuraExplosion() {
+      const items = ['🌸', '🌸', '🌸', '✨', '💖', '✨', '🍃'];
+      for (let i = 0; i < 55; i++) {
+        const el = document.createElement('div');
+        el.className = 'particle';
+        el.innerText = items[Math.floor(Math.random() * items.length)];
+        el.style.left = '50vw';
+        el.style.top = '50vh';
+        el.style.fontSize = (Math.random() * 16 + 14) + 'px';
+
+        const angle = Math.random() * Math.PI * 2;
+        const distance = Math.random() * 45 + 15;
+        const tx = Math.cos(angle) * distance + 'vw';
+        const ty = Math.sin(angle) * distance + 'vh';
+        const rot = (Math.random() * 720 - 360) + 'deg';
+
+        el.style.setProperty('--tx', tx);
+        el.style.setProperty('--ty', ty);
+        el.style.setProperty('--rot', rot);
+
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 2900);
+      }
+    }
+
+    let started = false;
+    function startExperience() {
+      if (started) return;
+      started = true;
+
+      const audio = document.getElementById('bg-music');
+      audio.play().catch(() => playFallbackMelody());
+
+      const sakuraBtn = document.getElementById('sakura-icon');
+      sakuraBtn.classList.add('bloom');
+      createSakuraExplosion();
+
+      const header = document.getElementById('main-header');
+      setTimeout(() => {
+        document.getElementById('intro-screen').classList.remove('active');
+        header.classList.add('show-center');
+      }, 450);
+
+      setTimeout(() => {
+        header.classList.remove('show-center');
+        header.classList.add('move-top');
+        goToSlide(1);
+      }, 2100);
+    }
+
+    function goToSlide(num) {
+      document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+      document.getElementById('slide-' + num).classList.add('active');
+    }
+
+    function blowCandle() {
+      const flame = document.getElementById('candle-flame');
+      if (!flame.classList.contains('out')) {
+        flame.classList.add('out');
+        createSakuraExplosion();
+        document.getElementById('wish-instruction').innerText = "Yeay! Semoga semua harapanmu terkabul 🎉✨";
+        document.getElementById('btn-to-slide2').classList.remove('hidden');
+      }
+    }
+
+    let giftTaps = 0;
+    function tapGift() {
+      giftTaps++;
+      const box = document.getElementById('gift-box');
+      const status = document.getElementById('gift-status');
+
+      box.classList.remove('shake');
+      void box.offsetWidth;
+      box.classList.add('shake');
+
+      if (giftTaps < 3) {
+        status.innerText = `Dikit lagi kebuka! (${giftTaps}/3)`;
+      } else {
+        box.innerText = '🎊';
+        status.innerText = 'Kado terbuka! Membuka surat...';
+        createSakuraExplosion();
+        setTimeout(() => goToSlide(3), 900);
+      }
+    }
+
+    function openBonus() {
+      goToSlide(5);
+      setTimeout(() => {
+        document.getElementById('fake-loading').classList.add('hidden');
+        document.getElementById('polaroid-reveal').classList.remove('hidden');
+        createSakuraExplosion();
+      }, 1600);
+    }
+  </script>
+</body>
+</html>
